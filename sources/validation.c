@@ -40,21 +40,21 @@ void tolowerstring(char *str) {
     }
 }
 void wait_for_user() {
-    printf("Press 1 to return to Main Menu\n");
-    printf("Or type 2 to Exit: ");
-    //clear the input buffer
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-    //wait for new input
-    char input = getchar(); 
-    //exit if not 1 
-    if (input == '2') {
-        printf(RED "Exiting...\n" RESET);
-        exit(0); 
-    }
-    else if(input != 1 && input != 2){
-        printf(RED "invalid input\n");
-        wait_for_user();
+    char input;
+    printf("\nPress '1' to return to Main Menu\n");
+    printf("Or type '2' to Exit: ");
+    while(1) {
+        scanf(" %c", &input); 
+        if (input == '1') {
+            return;
+        } 
+        else if (input == '2') {
+            printf(RED "Exiting...\n" RESET);
+            exit(0); 
+        } 
+        else {
+            printf(RED "Invalid input. Please press '1' or '2': " RESET);
+        }
     }
 }
 
